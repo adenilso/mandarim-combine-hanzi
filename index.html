@@ -495,14 +495,14 @@
       </v-card>
 
       <v-dialog v-model="summaryOpen" max-width="780" scrollable>
-        <v-card v-if="summaryOpen" class="panel" aria-label="Sumário do estudo">
-          <v-card-title class="dialog-title summary-title">Sumário do estudo</v-card-title>
+        <v-card v-if="summaryOpen" class="panel" aria-label="Sumário do estudo de caracteres">
+          <v-card-title class="dialog-title summary-title">Sumário do estudo de caracteres</v-card-title>
           <v-card-text class="summary-content">
             <div class="summary-controls">
               <div>
-                <label for="summary-scope" class="filter-label">Vocabulário considerado</label>
+                <label for="summary-scope" class="filter-label">Caracteres considerados</label>
                 <select id="summary-scope" v-model="summaryScope" class="filter-select">
-                  <option value="all">Todos os cartões</option>
+                  <option value="all">Todos os caracteres</option>
                   <option value="filtered">Filtros selecionados</option>
                 </select>
               </div>
@@ -516,15 +516,15 @@
               </div>
             </div>
             <div class="summary-stats" aria-live="polite">
-              <div class="summary-stat"><strong>{{ formatSummary(summaryData.total) }}</strong><span>Cartões na seleção</span></div>
-              <div class="summary-stat"><strong>{{ formatSummary(summaryData.studied) }}</strong><span>Cartões estudados</span></div>
+              <div class="summary-stat"><strong>{{ formatSummary(summaryData.total) }}</strong><span>Caracteres na seleção</span></div>
+              <div class="summary-stat"><strong>{{ formatSummary(summaryData.studied) }}</strong><span>Caracteres estudados</span></div>
               <div class="summary-stat"><strong>{{ formatSummary(summaryData.unseen) }}</strong><span>Nunca estudados</span></div>
               <div class="summary-stat"><strong>{{ formatSummary(summaryData.attempts) }}</strong><span>Avaliações acumuladas</span></div>
             </div>
             <p v-if="historyMode==='memory'" class="history-note history-unsaved">Armazenamento indisponível: o sumário considera somente o histórico em memória.</p>
-            <p v-if="!summaryData.total" class="summary-note">Nenhum cartão corresponde aos filtros selecionados.</p>
+            <p v-if="!summaryData.total" class="summary-note">Nenhum caractere corresponde aos filtros selecionados.</p>
             <template v-else-if="summaryView==='distribution'">
-              <p class="summary-note">Cada linha mostra quantos cartões receberam exatamente aquela quantidade de avaliações em cada categoria. As colunas são independentes e somam o total de cartões da seleção.</p>
+              <p class="summary-note">Cada linha mostra quantos caracteres receberam exatamente aquela quantidade de avaliações em cada categoria. As colunas são independentes e somam o total de caracteres da seleção.</p>
               <div class="summary-scroll" role="region" aria-label="Distribuição por quantidade de avaliações" tabindex="0">
                 <table class="summary-table" id="summary-distribution">
                   <thead><tr><th scope="col">Vezes marcado</th><th scope="col" class="s-remember">Lembro</th><th scope="col" class="s-partial">Lembro<br>parcialmente</th><th scope="col" class="s-forgot">Não lembro</th></tr></thead>
@@ -536,15 +536,15 @@
                       <td>{{ formatSummary(row.forgot) }}</td>
                     </tr>
                   </tbody>
-                  <tfoot><tr><th scope="row">Total de cartões</th><td>{{ formatSummary(summaryData.total) }}</td><td>{{ formatSummary(summaryData.total) }}</td><td>{{ formatSummary(summaryData.total) }}</td></tr></tfoot>
+                  <tfoot><tr><th scope="row">Total de caracteres</th><td>{{ formatSummary(summaryData.total) }}</td><td>{{ formatSummary(summaryData.total) }}</td><td>{{ formatSummary(summaryData.total) }}</td></tr></tfoot>
                 </table>
               </div>
             </template>
             <template v-else-if="summaryView==='stages'">
-              <p class="summary-note">Cada cartão pertence a um único estágio, determinado pela melhor avaliação já registrada e pela quantidade de avaliações Lembro.</p>
+              <p class="summary-note">Cada caractere pertence a um único estágio, determinado pela melhor avaliação já registrada e pela quantidade de avaliações Lembro.</p>
               <div class="summary-scroll" role="region" aria-label="Estágios de aprendizado" tabindex="0">
                 <table class="summary-table summary-stage-table" id="summary-stages">
-                  <thead><tr><th scope="col">Estágio de aprendizado</th><th scope="col">Cartões</th><th scope="col">%</th></tr></thead>
+                  <thead><tr><th scope="col">Estágio de aprendizado</th><th scope="col">Caracteres</th><th scope="col">%</th></tr></thead>
                   <tbody>
                     <tr v-for="row in summaryData.stages" :key="row.key">
                       <th scope="row" :class="row.color">{{ row.label }}</th>
@@ -552,15 +552,15 @@
                       <td class="stage-percent">{{ formatStagePercent(row.count) }}</td>
                     </tr>
                   </tbody>
-                  <tfoot><tr><th scope="row">Total de cartões</th><td>{{ formatSummary(summaryData.total) }}</td><td>100%</td></tr></tfoot>
+                  <tfoot><tr><th scope="row">Total de caracteres</th><td>{{ formatSummary(summaryData.total) }}</td><td>100%</td></tr></tfoot>
                 </table>
               </div>
             </template>
             <template v-else>
-              <p class="summary-note">Cada linha agrupa cartões com as mesmas três contagens acumuladas. Ex.: 2, 1, 0 significa duas vezes Lembro, uma vez Lembro parcialmente e nenhuma vez Não lembro.</p>
-              <div class="summary-scroll" role="region" aria-label="Grupos de cartões por contagens acumuladas" tabindex="0">
+              <p class="summary-note">Cada linha agrupa caracteres com as mesmas três contagens acumuladas. Ex.: 2, 1, 0 significa duas vezes Lembro, uma vez Lembro parcialmente e nenhuma vez Não lembro.</p>
+              <div class="summary-scroll" role="region" aria-label="Grupos de caracteres por contagens acumuladas" tabindex="0">
                 <table class="summary-table" id="summary-combinations">
-                  <thead><tr><th scope="col" class="s-remember">Lembro</th><th scope="col" class="s-partial">Lembro<br>parcialmente</th><th scope="col" class="s-forgot">Não lembro</th><th scope="col">Cartões</th></tr></thead>
+                  <thead><tr><th scope="col" class="s-remember">Lembro</th><th scope="col" class="s-partial">Lembro<br>parcialmente</th><th scope="col" class="s-forgot">Não lembro</th><th scope="col">Caracteres</th></tr></thead>
                   <tbody>
                     <tr v-for="row in summaryData.combinations" :key="row.key">
                       <td>{{ formatSummary(row.remember) }}</td>
@@ -569,11 +569,11 @@
                       <td class="s-count">{{ formatSummary(row.count) }}</td>
                     </tr>
                   </tbody>
-                  <tfoot><tr><th colspan="3" scope="row">Total de cartões</th><td>{{ formatSummary(summaryData.total) }}</td></tr></tfoot>
+                  <tfoot><tr><th colspan="3" scope="row">Total de caracteres</th><td>{{ formatSummary(summaryData.total) }}</td></tr></tfoot>
                 </table>
               </div>
             </template>
-            <p class="summary-note" style="margin-top:12px!important">Histórico acumulado neste navegador, de todas as sessões. Cada caractere ou palavra composta é contado uma única vez, mesmo quando pertence a várias famílias. A opção Filtros selecionados usa o modo de estudo, o tema, a família e a prioridade escolhidos, inclusive antes de aplicar os filtros à sessão.</p>
+            <p class="summary-note" style="margin-top:12px!important">Histórico acumulado neste navegador, de todas as sessões. Somente os caracteres individuais e suas avaliações são considerados. As avaliações das palavras compostas ficam fora do sumário. A opção Filtros selecionados usa o tema, a família e a prioridade escolhidos, independentemente do modo de estudo, inclusive antes de aplicar os filtros à sessão.</p>
           </v-card-text>
           <v-card-actions>
             <v-spacer></v-spacer>
@@ -777,7 +777,8 @@ function initGame(vuetify){
   },
   computed:{
       summaryData(){
-        const items=this.summaryScope==='filtered'?cards.filter(c=>matches(c,this.draftFilter)):cards;
+        const items=cards.filter(c=>c.kind==='root' &&
+          (this.summaryScope!=='filtered'||rootMatches(c.word,this.draftFilter)));
         return summarizeStudy(items,this.wordHistory);
       },
    draftFilter(){return {theme:this.draftTheme,root:this.draftRoot,mode:this.draftMode,priority:this.draftPriority};},
